@@ -247,6 +247,64 @@ class MonitorEngine(metaclass=Singleton):
                                 self.add_monitor(account_id, monitor)
                                 self.logger.info(f"加载全量监控器: 聊天{config.chat_id}")
 
+                        elif monitor_type == 'button':
+                            from models.config import ButtonConfig
+                            config = ButtonConfig(
+                                button_keyword=config_data.get('button_keyword', ''),
+                                mode=config_data.get('mode', 'manual'),
+                                ai_prompt=config_data.get('ai_prompt', ''),
+                                chats=config_data.get('chats', []),
+                                users=config_data.get('users', []),
+                                blocked_users=config_data.get('blocked_users', []),
+                                blocked_channels=config_data.get('blocked_channels', []),
+                                blocked_bots=config_data.get('blocked_bots', []),
+                                bot_ids=config_data.get('bot_ids', []),
+                                channel_ids=config_data.get('channel_ids', []),
+                                group_ids=config_data.get('group_ids', []),
+                                email_notify=config_data.get('email_notify', False),
+                                auto_forward=config_data.get('auto_forward', False),
+                                forward_targets=config_data.get('forward_targets', []),
+                                enhanced_forward=config_data.get('enhanced_forward', False),
+                                max_executions=config_data.get('max_executions'),
+                                priority=config_data.get('priority', 50),
+                                execution_mode=config_data.get('execution_mode', 'merge'),
+                                log_file=config_data.get('log_file')
+                            )
+                            monitor = monitor_factory.create_monitor(config)
+                            if monitor:
+                                self.add_monitor(account_id, monitor)
+                                self.logger.info(f"加载按钮监控器: {config.button_keyword}")
+
+                        elif monitor_type in ('imagebutton', 'image_button'):
+                            from models.config import ImageButtonConfig
+                            config = ImageButtonConfig(
+                                ai_prompt=config_data.get('ai_prompt', ''),
+                                button_keywords=config_data.get('button_keywords', []),
+                                download_images=config_data.get('download_images', True),
+                                auto_reply=config_data.get('auto_reply', False),
+                                confidence_threshold=config_data.get('confidence_threshold', 0.7),
+                                chats=config_data.get('chats', []),
+                                users=config_data.get('users', []),
+                                blocked_users=config_data.get('blocked_users', []),
+                                blocked_channels=config_data.get('blocked_channels', []),
+                                blocked_bots=config_data.get('blocked_bots', []),
+                                bot_ids=config_data.get('bot_ids', []),
+                                channel_ids=config_data.get('channel_ids', []),
+                                group_ids=config_data.get('group_ids', []),
+                                email_notify=config_data.get('email_notify', False),
+                                auto_forward=config_data.get('auto_forward', False),
+                                forward_targets=config_data.get('forward_targets', []),
+                                enhanced_forward=config_data.get('enhanced_forward', False),
+                                max_executions=config_data.get('max_executions'),
+                                priority=config_data.get('priority', 50),
+                                execution_mode=config_data.get('execution_mode', 'merge'),
+                                log_file=config_data.get('log_file')
+                            )
+                            monitor = monitor_factory.create_monitor(config)
+                            if monitor:
+                                self.add_monitor(account_id, monitor)
+                                self.logger.info(f"加载图片按钮监控器: {config.ai_prompt[:30]}...")
+
                         else:
                             self.logger.warning(f"未知的监控器类型: {monitor_type}")
 
